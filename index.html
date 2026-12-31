@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BSc CSIT Journey – 2081 Batch</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Dancing+Script:wght@700&family=Pacifico&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Poppins', sans-serif;
+      background: #070b24;
+      color: #ffffff;
+      transition: opacity 0.35s ease;
+    }
+
+
+    .loading-screen {
+      
+        position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    overflow: hidden;
+      /* Replace YOUR_BACKGROUND_IMAGE.jpg with your own background image */
+      background:
+        linear-gradient(180deg, rgba(8, 12, 48, 0.55) 0%, rgba(18, 10, 60, 0.72) 55%, rgba(10, 4, 38, 0.94) 100%),
+        url('Images/Nihareeka-college-image.png') center/cover no-repeat;
+      overflow: hidden;
+    }
+
+    .stars {
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(2px 2px at 15% 20%, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1.5px 1.5px at 35% 12%, rgba(255,255,255,0.6), transparent),
+        radial-gradient(2px 2px at 72% 18%, rgba(200,220,255,0.8), transparent),
+        radial-gradient(1.5px 1.5px at 88% 30%, rgba(255,255,255,0.7), transparent),
+        radial-gradient(1.5px 1.5px at 60% 8%, rgba(255,255,255,0.6), transparent);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .arc {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .arc-top-right {
+      width: 95vw;
+      height: 95vw;
+      top: -68vw;
+      right: -25vw;
+      border: 3px solid transparent;
+      border-bottom-color: #a855f7;
+      box-shadow: 0 12px 35px rgba(168, 85, 247, 0.8), inset 0 -10px 25px rgba(124, 58, 237, 0.4);
+      transform: rotate(10deg);
+    }
+
+    .arc-bottom-left {
+      width: 110vw;
+      height: 55vw;
+      bottom: -44vw;
+      left: -22vw;
+      border: 4px solid #c084fc;
+      box-shadow: 0 0 30px #a855f7, 0 0 60px rgba(168, 85, 247, 0.7), inset 0 0 25px rgba(168, 85, 247, 0.5);
+      transform: rotate(-4deg);
+    }
+
+    .arc-bottom-glow {
+      width: 120vw;
+      height: 58vw;
+      bottom: -47vw;
+      left: -10vw;
+      border: 3px solid #7c3aed;
+      box-shadow: 0 0 40px #7c3aed, 0 0 80px rgba(124, 58, 237, 0.6);
+      transform: rotate(3deg);
+    }
+
+    /* Replace YOUR_LOGO.png with your own logo */
+    .brand-logo {
+      position: absolute;
+      top: 20px;
+      left: 24px;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      background: rgba(14, 165, 233, 0.18);
+      border: 2px solid rgba(56, 189, 248, 0.85);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.65);
+      backdrop-filter: blur(8px);
+      overflow: hidden;
+    }
+
+    .brand-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .logo-placeholder-text {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-align: center;
+      color: #e0f2fe;
+      letter-spacing: 0.5px;
+    }
+
+    .center-content {
+      position: relative;
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      width: 92%;
+      max-width: 820px;
+      margin-top: -3vh;
+    }
+
+    .emblem {
+      position: relative;
+      width: 300px;
+      height: 155px;
+      margin-bottom: -10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .emblem-ring {
+      position: absolute;
+      top: 28px;
+      width: 330px;
+      height: 105px;
+      border-radius: 50%;
+      border: 3px solid rgba(192, 132, 252, 0.9);
+      box-shadow: 0 0 22px #a855f7, inset 0 0 18px rgba(168, 85, 247, 0.6);
+      transform: rotate(-10deg);
+      z-index: 1;
+    }
+
+    .book-glow {
+      position: absolute;
+      bottom: 18px;
+      width: 150px;
+      height: 90px;
+      background: radial-gradient(circle, rgba(255, 251, 200, 0.95) 0%, rgba(253, 224, 71, 0.55) 35%, rgba(168, 85, 247, 0) 72%);
+      filter: blur(8px);
+      z-index: 2;
+    }
+
+    .cap-svg {
+      position: relative;
+      width: 165px;
+      z-index: 3;
+      margin-bottom: -8px;
+      filter: drop-shadow(0 0 14px rgba(168, 85, 247, 0.75));
+      animation: floatCap 3.2s ease-in-out infinite;
+    }
+
+    @keyframes floatCap {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-7px); }
+    }
+
+    .book-svg {
+      position: relative;
+      width: 250px;
+      z-index: 3;
+      filter: drop-shadow(0 6px 18px rgba(255, 230, 150, 0.55));
+    }
+
+    .title-main {
+      font-size: clamp(2.8rem, 7vw, 4.6rem);
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: 2px;
+      line-height: 0.95;
+      color: #ffffff;
+      text-shadow:
+        0 3px 0 #1e1b4b,
+        0 6px 20px rgba(0, 0, 0, 0.65),
+        0 0 28px rgba(168, 85, 247, 0.65);
+    }
+
+    .title-script {
+      font-family: 'Pacifico', 'Dancing Script', cursive;
+      font-size: clamp(3rem, 7.5vw, 4.9rem);
+      line-height: 1.08;
+      margin-top: -10px;
+      background: linear-gradient(180deg, #f9a8d4 0%, #e879f9 45%, #a855f7 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 2px #ffffff) drop-shadow(0 4px 18px rgba(192, 132, 252, 0.9));
+    }
+
+    .tagline {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(1.5rem, 3.2vw, 2.3rem);
+      color: #f8fafc;
+      margin-top: 6px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+    }
+
+    .tagline i {
+      font-size: 1.9rem;
+      color: #ffffff;
+      filter: drop-shadow(0 0 10px rgba(244, 114, 182, 0.9));
+      animation: pulseHeart 1.8s ease-in-out infinite;
+    }
+
+    @keyframes pulseHeart {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.16); }
+    }
+
+    .progress-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      width: 100%;
+      max-width: 560px;
+      margin-top: 22px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 22px;
+      background: rgba(9, 11, 34, 0.85);
+      border: 2px solid #e2e8f0;
+      border-radius: 999px;
+      padding: 2px;
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.45);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #e879f9 0%, #c084fc 45%, #38bdf8 85%, #67e8f9 100%);
+      box-shadow: 0 0 14px rgba(103, 232, 249, 0.85);
+      transition: width 0.08s linear;
+    }
+
+    .progress-percent {
+      font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+      font-weight: 700;
+      min-width: 68px;
+      text-align: left;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+    }
+
+    .batch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      padding: 10px 28px;
+      border-radius: 999px;
+      background: rgba(15, 10, 42, 0.85);
+      border: 2px solid #f1f5f9;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      box-shadow: 0 0 22px rgba(168, 85, 247, 0.55);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .batch-btn:hover:not(:disabled) {
+      transform: translateY(-2px) scale(1.03);
+      background: rgba(88, 28, 135, 0.92);
+      box-shadow: 0 0 32px rgba(232, 121, 249, 0.95);
+    }
+
+    .batch-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .batch-btn:disabled {
+      opacity: 0.85;
+      cursor: wait;
+    }
+
+    .batch-btn:focus-visible {
+      outline: 3px solid #67e8f9;
+      outline-offset: 4px;
+    }
+
+    .batch-btn i {
+      font-size: 1.45rem;
+      color: #e879f9;
+      filter: drop-shadow(0 0 8px rgba(232, 121, 249, 0.8));
+    }
+
+    .silhouettes {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 115px;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .silhouettes svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 -6px 20px rgba(139, 92, 246, 0.55));
+    }
+
+    @media (max-width: 600px) {
+      .brand-logo {
+        width: 68px;
+        height: 68px;
+        top: 14px;
+        left: 14px;
+      }
+      .emblem {
+        transform: scale(0.82);
+        margin-bottom: -24px;
+      }
+      .progress-wrapper {
+        gap: 10px;
+      }
+      .progress-track {
+        height: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="loading-screen">
+    <div class="stars"></div>
+    <div class="arc arc-top-right"></div>
+    <div class="arc arc-bottom-glow"></div>
+    <div class="arc arc-bottom-left"></div>
+
+    <!-- Custom Logo -->
+    <div class="brand-logo">
+      <img src="Images/logo.jpg" alt="Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+      <span class="logo-placeholder-text" style="display:none;">YOUR<br>LOGO</span>
+    </div>
+
+    <div class="center-content">
+      <div class="emblem">
+        <div class="emblem-ring"></div>
+        <div class="book-glow"></div>
+
+        <svg class="cap-svg" viewBox="0 0 220 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="110,8 208,42 110,76 12,42" fill="#1e1b4b" stroke="#c084fc" stroke-width="2.5"/>
+          <path d="M55,58 L55,88 C55,102 165,102 165,88 L165,58 L110,76 Z" fill="#131036" stroke="#a855f7" stroke-width="2"/>
+          <path d="M110,42 Q165,48 182,66 L182,92" stroke="#facc15" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <path d="M177,92 L187,92 L190,108 L174,108 Z" fill="#facc15"/>
+        </svg>
+
+        <svg class="book-svg" viewBox="0 0 280 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M140,78 C95,55 45,58 14,72 L30,45 C65,30 110,32 140,56 Z" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+          <path d="M140,78 C185,55 235,58 266,72 L250,45 C215,30 170,32 140,56 Z" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+          <path d="M8,76 Q140,42 272,76 L264,84 Q140,54 16,84 Z" fill="#312e81" stroke="#c084fc" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <h1 class="title-main">BSc CSIT</h1>
+      <div class="title-script">Journey</div>
+
+      <p class="tagline">
+        Let’s relive our journey together...
+        <i class="ri-heart-line"></i>
+      </p>
+
+      <div class="progress-wrapper">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+        <span class="progress-percent" id="progressPercent">0%</span>
+      </div>
+
+      <!-- Click to Start Loading & Redirect -->
+      <button type="button" class="batch-btn" id="batchBtn" data-target="home.html">
+        <i class="ri-group-fill"></i>
+        <span>BSc CSIT 2081 Batch</span>
+      </button>
+    </div>
+
+    <div class="silhouettes">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <g fill="#080620">
+          <circle cx="70" cy="65" r="14"/><path d="M35,120 Q45,82 70,82 Q95,82 105,120 Z"/>
+          <circle cx="135" cy="70" r="13"/><path d="M105,120 Q112,86 135,86 Q158,86 165,120 Z"/>
+          <circle cx="205" cy="60" r="14"/><path d="M170,120 Q180,78 205,78 Q230,78 240,120 Z"/>
+          <circle cx="275" cy="72" r="13"/><path d="M245,120 Q252,88 275,88 Q298,88 305,120 Z"/>
+          <circle cx="340" cy="68" r="12"/><path d="M312,120 Q320,84 340,84 Q360,84 368,120 Z"/>
+          <circle cx="405" cy="75" r="12"/><path d="M380,120 Q386,90 405,90 Q424,90 430,120 Z"/>
+          <circle cx="1030" cy="75" r="12"/><path d="M1005,120 Q1011,90 1030,90 Q1049,90 1055,120 Z"/>
+          <circle cx="1095" cy="66" r="13"/><path d="M1066,120 Q1074,82 1095,82 Q1116,82 1124,120 Z"/>
+          <circle cx="1165" cy="70" r="13"/><path d="M1135,120 Q1142,86 1165,86 Q1188,86 1195,120 Z"/>
+          <circle cx="1235" cy="62" r="14"/><path d="M1200,120 Q1210,80 1235,80 Q1260,80 1270,120 Z"/>
+          <circle cx="1305" cy="68" r="13"/><path d="M1275,120 Q1282,84 1305,84 Q1328,84 1335,120 Z"/>
+          <circle cx="1375" cy="64" r="14"/><path d="M1340,120 Q1350,82 1375,82 Q1400,82 1410,120 Z"/>
+          <polygon points="105,28 128,36 105,44 82,36" transform="rotate(-18 105 36)"/>
+          <polygon points="240,22 262,30 240,38 218,30" transform="rotate(15 240 30)"/>
+          <polygon points="375,30 396,37 375,44 354,37" transform="rotate(-10 375 37)"/>
+          <polygon points="1070,26 1092,34 1070,42 1048,34" transform="rotate(16 1070 34)"/>
+          <polygon points="1205,20 1228,28 1205,36 1182,28" transform="rotate(-14 1205 28)"/>
+          <polygon points="1340,28 1362,36 1340,44 1318,36" transform="rotate(12 1340 36)"/>
+        </g>
+      </svg>
+    </div>
+  </main>
+
+  <script>
+    const fill = document.getElementById('progressFill');
+    const percentText = document.getElementById('progressPercent');
+    const batchBtn = document.getElementById('batchBtn');
+    const targetPage = batchBtn.dataset.target || 'home.html';
+
+    let progress = 0;
+    let loadingStarted = false;
+    let timer = null;
+
+    batchBtn.addEventListener('click', () => {
+      if (loadingStarted) return;
+      loadingStarted = true;
+      batchBtn.disabled = true;
+      batchBtn.querySelector('span').textContent = 'Loading 2081 Batch...';
+
+      timer = setInterval(() => {
+        progress += 2;
+        if (progress > 100) progress = 100;
+
+        fill.style.width = progress + '%';
+        percentText.textContent = progress + '%';
+
+        if (progress >= 100) {
+          clearInterval(timer);
+          document.body.style.opacity = '0';
+          setTimeout(() => {
+            window.location.href = "home.html";
+          }, 350);
+        }
+      }, 30);
+    });
+  </script>
+</body>
+</html>

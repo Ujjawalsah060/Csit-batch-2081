@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | BSc CSIT 2081</title>
+
+    <!-- Shared Header, Navbar, Footer & Base Styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* =========================================
+        1. ABOUT HERO SECTION
+        ========================================= */
+        .hero {
+            background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+            padding: clamp(65px, 7vw, 110px) 25px;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: clamp(30px, 4vw, 55px);
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .hero p {
+            max-width: 850px;
+            margin: auto;
+            font-size: clamp(15px, 1.2vw, 19px);
+            line-height: 1.8;
+        }
+
+        .hero-button {
+            display: inline-block;
+            margin-top: 25px;
+            background: white;
+            color: var(--accent);
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s var(--ease);
+        }
+
+        .hero-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* =========================================
+        2. COMMON SECTION
+        ========================================= */
+        .section-title {
+            text-align: center;
+            font-size: clamp(27px, 2.5vw, 38px);
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            text-align: center;
+            max-width: 850px;
+            margin: 0 auto 35px;
+            color: var(--text-secondary);
+            line-height: 1.8;
+            font-size: clamp(14px, 1vw, 17px);
+        }
+
+        /* =========================================
+        3. GROUP PHOTO
+        ========================================= */
+        .about-section {
+            padding: clamp(45px, 5vw, 85px) 0;
+        }
+
+        .group-photo-container {
+            width: 100%;
+            max-width: 1200px;
+            
+            margin: auto;
+            padding: 12px;
+            background: white;
+            border-radius: 18px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.09);
+        }
+
+        .group-photo {
+            width: 100%;
+            max-height: 650px;
+            object-fit: cover;
+            display: block;
+            border-radius: 12px;
+        }
+
+        .group-photo-fallback {
+            display: none;
+            width: 100%;
+            min-height: 280px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+            color: #ffffff;
+            place-items: center;
+            text-align: center;
+            padding: 24px;
+            font-weight: 700;
+        }
+
+        .group-caption {
+            text-align: center;
+            padding: 15px 0 5px;
+            font-weight: bold;
+            color: var(--text-primary);
+        }
+
+        /* =========================================
+        4. STATISTICS
+        ========================================= */
+        .stats-section {
+            background: #eef2ff;
+            padding: clamp(40px, 5vw, 70px) 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(15px, 2vw, 30px);
+        }
+
+        .stat-card {
+            background: white;
+            padding: clamp(22px, 3vw, 40px) 15px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 18px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s var(--ease);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card h2 {
+            font-size: clamp(28px, 3vw, 42px);
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .stat-card p {
+            color: var(--text-secondary);
+            font-size: clamp(13px, 1vw, 16px);
+        }
+
+        /* =========================================
+        5. STUDENT SECTION & SEARCH
+        ========================================= */
+        .students-section {
+            padding: clamp(45px, 5vw, 85px) 0;
+        }
+
+        .students-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .students-heading h2 {
+            font-size: clamp(27px, 2.5vw, 38px);
+            margin-bottom: 10px;
+        }
+
+        .students-heading p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .search-container {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .search-container input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 30px;
+            outline: none;
+            font-size: 15px;
+            background: white;
+            transition: 0.25s;
+        }
+
+        .search-container input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        /* =========================================
+        6. STUDENT GRID & CARDS
+        ========================================= */
+        .student-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: clamp(20px, 2vw, 32px);
+            align-items: stretch;
+        }
+
+        .student-card {
+            min-width: 0;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+        }
+
+        .student-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .student-photo-wrap {
+            height: clamp(250px, 22vw, 360px);
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+            background: #e2e8f0;
+        }
+
+        .student-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            transition: transform 0.4s;
+        }
+
+        .student-card:hover .student-photo {
+            transform: scale(1.05);
+        }
+
+        .student-number {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: var(--accent);
+            color: white;
+            padding: 6px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .student-info {
+            padding: clamp(16px, 1.6vw, 25px);
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .student-name {
+            font-size: clamp(17px, 1.4vw, 22px);
+            margin-bottom: 15px;
+            color: var(--text-primary);
+            overflow-wrap: anywhere;
+        }
+
+        .student-details {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .student-detail {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            color: var(--text-secondary);
+            font-size: clamp(13px, 0.95vw, 15px);
+            overflow-wrap: anywhere;
+            line-height: 1.5;
+        }
+
+        .detail-icon {
+            width: 22px;
+            min-width: 22px;
+            flex-shrink: 0;
+        }
+
+        .student-detail a {
+            color: var(--text-secondary);
+            overflow-wrap: anywhere;
+            word-break: break-word;
+            text-decoration: none;
+        }
+
+        .student-detail a:hover {
+            color: var(--accent);
+        }
+
+        .no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px;
+            background: white;
+            border-radius: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* =========================================
+        7. PAGE-SPECIFIC RESPONSIVE BREAKPOINTS
+        ========================================= */
+        @media (min-width: 1600px) {
+            .container { width: 94%; }
+            .student-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 30px;
+            }
+            .student-photo-wrap { height: 370px; }
+            .hero { padding: 115px 30px; }
+            .group-photo-container { max-width: 1350px; }
+        }
+
+        @media (min-width: 1200px) and (max-width: 1599px) {
+            .container { width: 94%; }
+            .student-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 25px;
+            }
+            .student-photo-wrap { height: 320px; }
+        }
+
+        @media (min-width: 901px) and (max-width: 1199px) {
+            .container { width: 94%; }
+            .student-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 18px;
+            }
+            .student-photo-wrap { height: 280px; }
+            .student-info { padding: 16px; }
+        }
+
+        @media (min-width: 601px) and (max-width: 900px) {
+            .container { width: 92%; }
+            .hero { padding: 75px 25px; }
+            .stats-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .student-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 22px;
+            }
+            .student-photo-wrap { height: 320px; }
+            .group-photo-container { max-width: 95%; }
+        }
+
+        @media (min-width: 376px) and (max-width: 600px) {
+            .container { width: 92%; }
+            .hero { padding: 65px 20px; }
+            .hero p { font-size: 15px; }
+            .stats-grid { grid-template-columns: 1fr; gap: 18px; }
+            .student-grid { grid-template-columns: 1fr; gap: 22px; }
+            .student-photo-wrap { height: 350px; }
+            .section-title, .students-heading h2 { font-size: 27px; }
+            .group-photo-container { padding: 8px; }
+        }
+
+        @media (max-width: 375px) {
+            .container { width: 94%; }
+            .hero { padding: 55px 15px; }
+            .hero h1 { font-size: 27px; }
+            .hero p { font-size: 14px; }
+            .stats-grid { grid-template-columns: 1fr; }
+            .student-grid { grid-template-columns: 1fr; }
+            .student-photo-wrap { height: 280px; }
+            .student-info { padding: 16px; }
+            .section-title, .students-heading h2 { font-size: 24px; }
+        }
+
+        @media (min-width: 901px) and (max-height: 700px) {
+            .hero { padding-top: 55px; padding-bottom: 55px; }
+            .about-section, .students-section { padding-top: 50px; padding-bottom: 50px; }
+            .student-photo-wrap { max-height: 300px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* ==========================
+   HERO SECTION
+========================== */
+
+.hero {
+    position: relative;
+    min-height: 620px;
+    height: 85vh;
+    max-height: 850px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+   background: url("Images/Nihareeka-college-image.png") center 40% / cover no-repeat;
+
+    color: #ffffff;
+}
+
+/* Dark gradient overlay */
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5, 12, 35, 0.92),
+            rgba(5, 12, 35, 0.65),
+            rgba(5, 12, 35, 0.35)
+        );
+}
+
+/* Hero content */
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+
+    width: 90%;
+    max-width: 1150px;
+
+    margin: auto;
+    padding: 50px 0;
+
+    animation: heroFade 1s ease;
+}
+
+/* Small tag */
+
+.hero-tag {
+    display: inline-block;
+
+    padding: 10px 18px;
+    margin-bottom: 25px;
+
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 30px;
+
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(10px);
+
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+}
+
+/* Heading */
+
+.hero h1 {
+    max-width: 850px;
+
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1.12;
+
+    font-weight: 800;
+    letter-spacing: -2px;
+
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    color: #72b8ff;
+}
+
+/* Description */
+
+.hero p {
+    max-width: 650px;
+
+    font-size: 18px;
+    line-height: 1.8;
+
+    color: rgba(255,255,255,0.85);
+
+    margin-bottom: 35px;
+}
+
+/* Button */
+
+.hero-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+
+    padding: 15px 28px;
+
+    background: #ffffff;
+    color: #10234e;
+
+    text-decoration: none;
+
+    border-radius: 8px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    transition: all 0.3s ease;
+}
+
+.hero-button:hover {
+    background: #72b8ff;
+    color: #07152f;
+
+    transform: translateY(-4px);
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+.hero-button span {
+    font-size: 20px;
+    transition: transform 0.3s ease;
+}
+
+.hero-button:hover span {
+    transform: translateX(5px);
+}
+
+/* Bottom information */
+
+.hero-bottom {
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: -130px;
+
+    display: flex;
+    justify-content: space-between;
+
+    padding-top: 20px;
+
+    border-top: 1px solid rgba(255,255,255,0.25);
+
+    color: rgba(255,255,255,0.75);
+
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* Animation */
+
+@keyframes heroFade {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+
+    .hero {
+        min-height: 550px;
+        height: 75vh;
+        background-position: center;
+    }
+
+    .hero-content {
+        width: 88%;
+    }
+
+    .hero h1 {
+        font-size: 45px;
+        letter-spacing: -1px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .hero-bottom {
+        bottom: -100px;
+        font-size: 10px;
+        gap: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .hero {
+        min-height: 520px;
+    }
+
+    .hero h1 {
+        font-size: 37px;
+    }
+
+    .hero-bottom {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .hero-button {
+        padding: 13px 20px;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+    <!-- SHARED HEADER & NAVBAR (Injected by layout.js) -->
+    <div id="site-header"></div>
+
+    <main>
+        <!-- ================= HERO ================= -->
+    <section class="hero">
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+
+        <span class="hero-tag">
+            ✨ BSc CSIT · Batch 2081
+        </span>
+
+        <h1>
+            Meet Our <span>Students</span>
+        </h1>
+
+        <p>
+            Welcome to the BSc CSIT 2081 Batch.
+            A place where friendship, learning, creativity,
+            and technology come together.
+        </p>
+
+        <div class="hero-actions">
+            <a href="#students" class="hero-button">
+                Explore Our Students <span>→</span>
+            </a>
+        </div>
+
+        <div class="hero-bottom">
+            <span>01 — Our Journey</span>
+            <span>Learning · Friendship · Memories</span>
+        </div>
+
+    </div>
+</section>
+
+        <!-- ================= ABOUT OUR CLASS ================= -->
+        <section class="about-section">
+            <div class="container">
+                <h2 class="section-title">About Our Class</h2>
+                <p class="section-description">
+                    We are the students of BSc CSIT 2081 Batch.
+                    Our class is a community of enthusiastic students
+                    who share knowledge, support each other, and work
+                    together to build a better future in technology.
+                </p>
+                <div class="group-photo-container">
+                    <img
+                        src="Images/Student-Image/group.jpg"
+                        alt="BSc CSIT 2081 Batch Group Photo"
+                        class="group-photo"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+                    >
+                    <div class="group-photo-fallback">
+                        BSc CSIT 2081 Batch — Add group.jpg to Images/Student-Image/
+                    </div>
+                    <p class="group-caption">BSc CSIT 2081 Batch - Our Class Family</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CLASS STATISTICS ================= -->
+        <section class="stats-section">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h2>2081</h2>
+                        <p>Batch Year</p>
+                    </div>
+                    <div class="stat-card">
+                        <h2 id="memberCount">0</h2>
+                        <p>Class Members</p>
+                    </div>
+                    <div class="stat-card">
+                        <h2>BSc CSIT</h2>
+                        <p>Our Program</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= STUDENTS ================= -->
+        <section class="students-section" id="students">
+            <div class="container">
+                <div class="students-heading">
+                    <h2>Our Classmates</h2>
+                    <p>Get to know our classmates and their details.</p>
+                </div>
+                <div class="search-container">
+                    <input
+                        type="text"
+                        id="studentSearch"
+                        placeholder="Search by name, address, email or contact..."
+                        aria-label="Search students"
+                    >
+                </div>
+                <div class="student-grid" id="studentGrid"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- SHARED FOOTER (Injected by layout.js) -->
+    <div id="site-footer"></div>
+
+    <!-- Shared Header, Navbar & Footer Script -->
+    <script src="layout.js"></script>
+
+    <!-- Page-Specific Student Directory Script -->
+    <script>
+        const students = [
+            {
+                name: "Ujjawal Dev Sah",
+                image: "Images/Student-Image/ujjawal.jpeg",
+                address: "Shambhunath, Saptari",
+                email: "ujjawalsah@gmail.com",
+                contact: "9821773427"
+            },
+            {
+                name: "Sneha Ghimire",
+                image: "Images/Student-Image/sneha.webp",
+                address: "Bhudhiganga-01",
+                email: "student2@gmail.com",
+                contact: "9707680702"
+            },
+            {
+                name: "Anjali Sah",
+                image: "Images/Student-Image/anjali1.jpeg",
+                address: "Biratnagar-01, Morang (Football Chowk)",
+                email: "anjalishah7249@gmail.com",
+                contact: "9708636157"
+            },
+            {
+                name: "Puspa Shah",
+                image: "Images/Student-Image/puspa1.jpeg",
+                address: "Biratnagar-01, Morang (Football Chowk)",
+                email: "shahpuspa2005@gmail.com",
+                contact: "9708636158"
+            },
+            {
+                name: "Utsav Prasad Baral",
+                image: "Images/Student-Image/utshav baral.jpeg",
+                address: "Biratnagar-03, Nepal",
+                email: "utsavbaral5@gmail.com",
+                contact: "9707680732"
+            },
+            {
+                name: "Vishan Katwal",
+                image: "Images/Student-Image/vishan.jpeg",
+                address: "Bhudhiganga-03, Bansbari",
+                email: "vishankatwal26@gmail.com",
+                contact: "9800920682"
+            },
+            {
+                name: "Suprim Acharya",
+                image: "Images/Student-Image/suprim.jpeg",
+                address: "Amartole-08, Biratnagar",
+                email: "Suprimacharya88@gmail.com",
+                contact: "9761024662"
+            },
+            {
+                name: "Mukesh Raut",
+                image: "Images/Student-Image/mukesh.jpg",
+                address: "Bhardha, Saptari",
+                email: "",
+                contact: "9820728964"
+            },
+            {
+                name: "Abinash Mehata",
+                image: "Images/Student-Image/abinash.jpeg",
+                address: "Gadhi-3, Sunsari",
+                email: "12abinashmehta34@gmail.com",
+                contact: "9807371782"
+            },
+            {
+                name: "Prerana Katwal",
+                image: "Images/Student-Image/prerena.jpeg",
+                address: "Udaypur, Beltar",
+                email: "preranakc2@gmail.com",
+                contact: "97815774909"
+            },
+            {
+                name: "Sarik Adhikari",
+                image: "Images/Student-Image/sarik.jpeg",
+                address: "Birtamod-04, Jhapa",
+                email: "adhikarisarik18@gmail.com",
+                contact: "9826930426"
+            },
+            {
+                name: "Ritika Acharya",
+                image: "Images/Student-Image/ritika.jpeg",
+                address: "Biratnagar-1, Hamro chowk",
+                email: "ritikaacharya18@gmail.com",
+                contact: "9842467496"
+            },
+      
+            {
+                name: "Aarya Bhandari",
+                image: "Images/Student-Image/aarya.jpeg",
+                address: "Puspalal Chowk, Biratnagar",
+                email: "aaryabhandari96@gmail.com",
+                contact: "9746337024"
+            },
+            {
+                name: "Garima Dhakal",
+                image: "Images/Student-Image/garima.jpeg",
+                address: "Netachok, Biratnagar",
+                email: "garimadhakal69@gmail.com",
+                contact: "9769707706"
+            }
+    
+        ];
+
+        const studentGrid = document.getElementById("studentGrid");
+        const studentSearch = document.getElementById("studentSearch");
+        const memberCountEl = document.getElementById("memberCount");
+
+        const validCount = students.filter(s => s.name && s.name.trim() !== "").length;
+        if (memberCountEl) memberCountEl.textContent = validCount;
+
+        function getInitials(name) {
+            return name
+                .trim()
+                .split(/\s+/)
+                .slice(0, 2)
+                .map(word => word[0]?.toUpperCase() || "")
+                .join("");
+        }
+
+        function renderStudents(list) {
+            const validStudents = list.filter(s => s.name && s.name.trim() !== "");
+
+            if (validStudents.length === 0) {
+                studentGrid.innerHTML = `
+                    <div class="no-results">
+                        <p>No students found matching your search.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            studentGrid.innerHTML = validStudents.map((student, index) => {
+                const name = student.name.trim();
+                const address = student.address?.trim() || "Not added yet";
+                const email = student.email?.trim() || "";
+                const contact = student.contact?.trim() || "Not added yet";
+                const hasImage = student.image && student.image.trim() !== "";
+                const initials = getInitials(name);
+
+                const photoHTML = hasImage
+                    ? `<img
+                            src="${student.image}"
+                            alt="${name}"
+                            class="student-photo"
+                            onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';"
+                       >
+                       <div style="display:none; place-items:center; width:100%; height:100%; background:linear-gradient(135deg,#4f46e5,#0ea5e9); color:#fff; font-size:48px; font-weight:800;">
+                            ${initials}
+                       </div>`
+                    : `<div style="display:grid; place-items:center; width:100%; height:100%; background:linear-gradient(135deg,#4f46e5,#0ea5e9); color:#fff; font-size:48px; font-weight:800;">
+                            ${initials}
+                       </div>`;
+
+                const emailHTML = email
+                    ? `<a href="mailto:${email}">${email}</a>`
+                    : `<span>Not added yet</span>`;
+
+                const contactHTML = contact !== "Not added yet"
+                    ? `<a href="tel:${contact}">${contact}</a>`
+                    : `<span>Not added yet</span>`;
+
+                return `
+                    <article class="student-card">
+                        <div class="student-photo-wrap">
+                            ${photoHTML}
+                            <span class="student-number">#${String(index + 1).padStart(2, "0")}</span>
+                        </div>
+                        <div class="student-info">
+                            <h3 class="student-name">${name}</h3>
+                            <div class="student-details">
+                                <div class="student-detail">
+                                    <span class="detail-icon">📍</span>
+                                    <span>${address}</span>
+                                </div>
+                                <div class="student-detail">
+                                    <span class="detail-icon">✉️</span>
+                                    ${emailHTML}
+                                </div>
+                                <div class="student-detail">
+                                    <span class="detail-icon">📞</span>
+                                    ${contactHTML}
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        renderStudents(students);
+
+        studentSearch.addEventListener("input", (e) => {
+            const query = e.target.value.toLowerCase().trim();
+            const filtered = students.filter(s => {
+                if (!s.name || !s.name.trim()) return false;
+                return (
+                    s.name.toLowerCase().includes(query) ||
+                    (s.address || "").toLowerCase().includes(query) ||
+                    (s.email || "").toLowerCase().includes(query) ||
+                    (s.contact || "").toLowerCase().includes(query)
+                );
+            });
+            renderStudents(filtered);
+        });
+    </script>
+</body>
+</html>

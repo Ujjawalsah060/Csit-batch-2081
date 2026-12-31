@@ -1,0 +1,996 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Home | BSc CSIT 2081</title>
+
+    <!-- Shared Website Styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Home Page Only Styles -->
+    <style>
+        :root {
+            --home-dark: #10182d;
+            --home-blue: #315efb;
+            --home-orange: #ff9c52;
+            --home-bg: #f7f8fc;
+            --home-muted: #69738a;
+        }
+
+        body {
+            background: var(--home-bg);
+        }
+
+        .home-page {
+            overflow: hidden;
+        }
+
+        .home-container {
+            width: min(1200px, 90%);
+            margin: auto;
+        }
+
+        /* =========================
+           HERO / INTRODUCTION
+        ========================= */
+
+        .intro-hero {
+            padding: 75px 0 85px;
+            position: relative;
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.05fr;
+            align-items: center;
+            gap: 65px;
+        }
+
+        .intro-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .intro-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 9px 15px;
+            border-radius: 50px;
+            background: #e9edff;
+            color: var(--home-blue);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 1.5px;
+            margin-bottom: 25px;
+        }
+
+        .intro-label::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            background: var(--home-blue);
+            border-radius: 50%;
+        }
+
+        .intro-content h1 {
+            font-size: clamp(42px, 5.4vw, 72px);
+            line-height: 1.08;
+            letter-spacing: -3px;
+            color: var(--home-dark);
+            font-weight: 850;
+            margin-bottom: 24px;
+        }
+
+        .intro-content h1 span {
+            color: var(--home-blue);
+            position: relative;
+        }
+
+        .intro-content > p {
+            max-width: 520px;
+            font-size: 16px;
+            line-height: 1.9;
+            color: var(--home-muted);
+            margin-bottom: 30px;
+        }
+
+        .intro-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 13px;
+        }
+
+        .intro-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px 23px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 750;
+            transition: .3s;
+        }
+
+        .intro-btn.primary {
+            color: white;
+            background: var(--home-blue);
+            box-shadow: 0 10px 25px rgba(49,94,251,.2);
+        }
+
+        .intro-btn.secondary {
+            color: var(--home-dark);
+            border: 1px solid #dce1ed;
+            background: white;
+        }
+
+        .intro-btn:hover {
+            transform: translateY(-4px);
+        }
+
+        /* =========================
+           CREATIVE PHOTO COLLAGE
+        ========================= */
+
+        .intro-visual {
+            position: relative;
+            min-height: 490px;
+        }
+
+        .main-photo {
+            position: absolute;
+            width: 76%;
+            height: 390px;
+            right: 0;
+            top: 25px;
+            overflow: hidden;
+            border-radius: 25px;
+            background: #dce4fa;
+            box-shadow: 0 25px 60px rgba(20,30,60,.16);
+        }
+
+        .main-photo img,
+        .small-photo img {
+            width: 100%;
+            height: 100%;
+            display: block;
+            object-fit: cover;
+        }
+
+        .small-photo {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 43%;
+            height: 205px;
+            border: 9px solid var(--home-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            background: #dce4fa;
+            z-index: 2;
+        }
+
+        .photo-note {
+            position: absolute;
+            right: -8px;
+            bottom: 30px;
+            z-index: 3;
+            padding: 15px 20px;
+            border-radius: 13px;
+            background: white;
+            box-shadow: 0 12px 35px rgba(20,30,60,.12);
+            transform: rotate(-3deg);
+        }
+
+        .photo-note strong {
+            display: block;
+            color: var(--home-dark);
+            font-size: 15px;
+        }
+
+        .photo-note span {
+            font-size: 11px;
+            color: var(--home-muted);
+        }
+
+        .decor-circle {
+            position: absolute;
+            width: 110px;
+            height: 110px;
+            border: 18px solid #ffdfc5;
+            border-radius: 50%;
+            top: -10px;
+            left: 5px;
+            z-index: -1;
+        }
+
+        /* =========================
+           BATCH INTRODUCTION STRIP
+        ========================= */
+
+        .batch-strip {
+            background: var(--home-dark);
+            color: white;
+            padding: 30px 0;
+        }
+
+        .batch-strip-inner {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            text-align: center;
+        }
+
+        .batch-item {
+            padding: 10px;
+            border-right: 1px solid rgba(255,255,255,.15);
+        }
+
+        .batch-item:last-child {
+            border: 0;
+        }
+
+        .batch-item strong {
+            display: block;
+            font-size: 25px;
+            margin-bottom: 5px;
+        }
+
+        .batch-item span {
+            font-size: 12px;
+            letter-spacing: 1px;
+            color: #b9c3dc;
+        }
+
+        /* =========================
+           OUR STORY
+        ========================= */
+
+        .story-section {
+            padding: 95px 0;
+        }
+
+        .section-heading {
+            max-width: 650px;
+            margin-bottom: 40px;
+        }
+
+        .section-heading small {
+            color: var(--home-blue);
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(30px, 4vw, 45px);
+            line-height: 1.2;
+            color: var(--home-dark);
+            margin: 12px 0;
+            letter-spacing: -1.5px;
+        }
+
+        .section-heading p {
+            color: var(--home-muted);
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 45px;
+            align-items: center;
+        }
+
+        .story-image {
+            height: 360px;
+            overflow: hidden;
+            border-radius: 22px;
+            background: #dce4fa;
+        }
+
+        .story-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .story-text h3 {
+            font-size: 27px;
+            color: var(--home-dark);
+            margin-bottom: 17px;
+        }
+
+        .story-text p {
+            font-size: 15px;
+            line-height: 1.9;
+            color: var(--home-muted);
+            margin-bottom: 15px;
+        }
+
+        .story-link {
+            display: inline-block;
+            margin-top: 12px;
+            color: var(--home-blue);
+            text-decoration: none;
+            font-weight: 750;
+        }
+
+        /* =========================
+           MEMORIES GALLERY
+        ========================= */
+
+        .memories-section {
+            background: #edf0f8;
+            padding: 85px 0;
+        }
+
+        .memories-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 20px;
+            margin-bottom: 35px;
+        }
+
+        .memories-header h2 {
+            font-size: clamp(30px, 4vw, 42px);
+            color: var(--home-dark);
+            margin-top: 12px;
+        }
+
+        .memories-header p {
+            color: var(--home-muted);
+            margin-top: 10px;
+        }
+
+        .memory-grid {
+            display: grid;
+            grid-template-columns: 1.2fr .8fr .8fr;
+            grid-template-rows: 190px 190px;
+            gap: 15px;
+        }
+
+        .memory-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 16px;
+            background: #cdd7ee;
+        }
+
+        .memory-card:first-child {
+            grid-row: span 2;
+        }
+
+        .memory-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .5s;
+        }
+
+        .memory-card:hover img {
+            transform: scale(1.07);
+        }
+
+        .memory-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 25px 16px 15px;
+            color: white;
+            font-weight: 750;
+            font-size: 14px;
+            background: linear-gradient(transparent, rgba(0,0,0,.75));
+        }
+
+        /* =========================
+           EXPLORE WEBSITE
+        ========================= */
+
+        .explore-section {
+            padding: 90px 0;
+        }
+
+        .explore-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .explore-card {
+            position: relative;
+            background: white;
+            padding: 30px;
+            border: 1px solid #e7eaf2;
+            border-radius: 18px;
+            text-decoration: none;
+            transition: .3s;
+        }
+
+        .explore-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 18px 40px rgba(20,30,60,.09);
+        }
+
+        .explore-icon {
+            display: grid;
+            place-items: center;
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: #edf0ff;
+            font-size: 24px;
+            margin-bottom: 22px;
+        }
+
+        .explore-card h3 {
+            font-size: 19px;
+            color: var(--home-dark);
+            margin-bottom: 10px;
+        }
+
+        .explore-card p {
+            color: var(--home-muted);
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .explore-arrow {
+            display: block;
+            margin-top: 22px;
+            color: var(--home-blue);
+            font-size: 20px;
+        }
+
+        /* =========================
+           FINAL MESSAGE
+        ========================= */
+
+        .closing-section {
+            padding: 0 0 85px;
+        }
+
+        .closing-box {
+            background: linear-gradient(120deg, #172449, #315efb);
+            padding: 55px 30px;
+            text-align: center;
+            border-radius: 24px;
+            color: white;
+        }
+
+        .closing-box h2 {
+            font-size: clamp(27px, 4vw, 42px);
+            margin-bottom: 15px;
+        }
+
+        .closing-box p {
+            max-width: 600px;
+            margin: 0 auto 25px;
+            color: #e1e8ff;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .closing-box a {
+            display: inline-block;
+            background: white;
+            color: var(--home-dark);
+            padding: 14px 25px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: 750;
+        }
+
+        /* =========================
+           RESPONSIVE
+        ========================= */
+
+        @media(max-width: 950px) {
+            .intro-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 25px;
+            }
+
+            .intro-visual {
+                min-height: 390px;
+            }
+
+            .main-photo {
+                height: 310px;
+            }
+
+            .small-photo {
+                height: 160px;
+            }
+
+            .explore-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 700px) {
+            .intro-hero {
+                padding: 50px 0 65px;
+            }
+
+            .intro-grid,
+            .story-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .intro-content h1 {
+                font-size: 48px;
+            }
+
+            .intro-visual {
+                min-height: 370px;
+                margin-top: 15px;
+            }
+
+            .main-photo {
+                width: 85%;
+                height: 300px;
+            }
+
+            .small-photo {
+                width: 43%;
+                height: 155px;
+            }
+
+            .batch-strip-inner {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .batch-item {
+                border-right: 0;
+                border-bottom: 1px solid rgba(255,255,255,.15);
+                padding-bottom: 17px;
+            }
+
+            .batch-item:last-child {
+                border: 0;
+            }
+
+            .story-section,
+            .memories-section,
+            .explore-section {
+                padding: 60px 0;
+            }
+
+            .memory-grid {
+                grid-template-columns: 1fr 1fr;
+                grid-template-rows: 230px 150px 150px;
+            }
+
+            .memory-card:first-child {
+                grid-column: span 2;
+                grid-row: span 1;
+            }
+
+            .memories-header {
+                display: block;
+            }
+
+            .explore-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 420px) {
+            .intro-content h1 {
+                font-size: 39px;
+                letter-spacing: -1.5px;
+            }
+
+            .intro-content > p {
+                font-size: 14px;
+            }
+
+            .intro-visual {
+                min-height: 320px;
+            }
+
+            .main-photo {
+                height: 260px;
+            }
+
+            .small-photo {
+                height: 130px;
+            }
+
+            .photo-note {
+                right: -5px;
+                bottom: 15px;
+                padding: 11px;
+            }
+
+            .story-image {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Shared Navbar -->
+    <div id="site-header"></div>
+
+    <main class="home-page">
+
+        <!-- 1. INTRODUCTION HERO -->
+        <section class="intro-hero">
+            <div class="home-container">
+
+                <div class="intro-grid">
+
+                    <div class="intro-content">
+
+                        <span class="intro-label">
+                            OUR CLASS · OUR IDENTITY
+                        </span>
+
+                        <h1>
+                            One Batch.<br>
+                            Endless <span>Memories.</span>
+                        </h1>
+
+                        <p>
+                            Welcome to the BSc CSIT 2081 Batch.
+                            More than just a classroom, we are a
+                            community of learners, friends, dreamers
+                            and future innovators. This is our place
+                            to connect, explore and celebrate our journey.
+                        </p>
+
+                        <div class="intro-buttons">
+
+                            <a href="about.html" class="intro-btn primary">
+                                Discover Our Batch →
+                            </a>
+
+                            <a href="semester.html" class="intro-btn secondary">
+                                Explore Memories
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Photo Collage -->
+                    <div class="intro-visual">
+
+                        <div class="decor-circle"></div>
+
+                        <div class="main-photo">
+                            <img
+                                src="Images/Student-Image/group.jpg"
+                                alt="BSc CSIT 2081 batch group photo"
+                            >
+                        </div>
+
+                        <div class="small-photo">
+                            <img
+                                src="Images/Student-Image/class.jpg"
+                                alt="Classroom memories"
+                                onerror="this.src='Images/Student-Image/group.jpg'"
+                            >
+                        </div>
+
+                        <div class="photo-note">
+                            <strong>Batch 2081 ❤️</strong>
+                            <span>Creating memories together</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- 2. BATCH HIGHLIGHTS -->
+        <section class="batch-strip">
+
+            <div class="home-container">
+
+                <div class="batch-strip-inner">
+
+                    <div class="batch-item">
+                        <strong>2081</strong>
+                        <span>OUR ADMISSION BATCH</span>
+                    </div>
+
+                    <div class="batch-item">
+                        <strong>8 Semesters</strong>
+                        <span>OUR ACADEMIC JOURNEY</span>
+                    </div>
+
+                    <div class="batch-item">
+                        <strong>One Community</strong>
+                        <span>FRIENDSHIP & TOGETHERNESS</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 3. OUR STORY -->
+        <section class="story-section">
+
+            <div class="home-container">
+
+                <div class="section-heading">
+
+                    <small>GET TO KNOW US</small>
+
+                    <h2>
+                        More Than Just A Batch
+                    </h2>
+
+                    <p>
+                        Every great journey begins with people,
+                        shared dreams and unforgettable experiences.
+                    </p>
+
+                </div>
+
+                <div class="story-grid">
+
+                    <div class="story-image">
+
+                        <img
+                            src="Images/gropA.jpeg"
+                            alt="BSc CSIT classroom"
+                            onerror="this.src='Images/gropB.jpeg'"
+                        >
+
+                    </div>
+
+                    <div class="story-text">
+
+                        <h3>
+                            Learning Together, Growing Together.
+                        </h3>
+
+                        <p>
+                            We are the BSc CSIT 2081 batch, a group
+                            of students brought together by our
+                            interest in computer science and technology.
+                        </p>
+
+                        <p>
+                            From lectures and practical sessions
+                            to celebrations, trips and everyday
+                            classroom moments, every experience
+                            becomes a part of our story.
+                        </p>
+
+                        <p>
+                            This website is a small collection of
+                            our people, academic journey and the
+                            memories we create along the way.
+                        </p>
+
+                        <a href="about.html" class="story-link">
+                            Read More About Us →
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 4. MEMORY GALLERY -->
+        <section class="memories-section">
+
+            <div class="home-container">
+
+                <div class="memories-header">
+
+                    <div>
+                        <small style="color:#315efb;font-weight:800;letter-spacing:2px;">
+                            MOMENTS WE TREASURE
+                        </small>
+
+                        <h2>Our Little World</h2>
+
+                        <p>
+                            A glimpse of the fun, friendship and
+                            unforgettable moments we share.
+                        </p>
+                    </div>
+
+                    <a href="semester.html" class="story-link">
+                        View All Memories →
+                    </a>
+
+                </div>
+
+                <div class="memory-grid">
+
+                    <div class="memory-card">
+                        <img
+                            src="Images/groupC.jpeg"
+                            alt="Our batch group"
+                        >
+                        <div class="memory-caption">
+                            Together As One
+                        </div>
+                    </div>
+
+                    <div class="memory-card">
+                        <img
+                            src="Images/d.jpeg"
+                            alt="Class memories"
+                            onerror="this.src='Images/e.jpeg'"
+                        >
+                        <div class="memory-caption">
+                            Classroom Moments
+                        </div>
+                    </div>
+
+                    <div class="memory-card">
+                        <img
+                            src="Images/f.jpeg"
+                            alt="Friends together"
+                            onerror="this.src='Images/Student-Image/group.jpg'"
+                        >
+                        <div class="memory-caption">
+                            Our Friendship
+                        </div>
+                    </div>
+
+                    <div class="memory-card">
+                        <img
+                            src="Images/g.jpeg"
+                            alt="College event"
+                            onerror="this.src='Images/h.jpeg'"
+                        >
+                        <div class="memory-caption">
+                            Special Celebrations
+                        </div>
+                    </div>
+
+                    <div class="memory-card">
+                        <img
+                            src="Images/d.jpeg"
+                            alt="College trip"
+                            onerror="this.src='Images/Student-Image/group.jpg'"
+                        >
+                        <div class="memory-caption">
+                            Adventures Together
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 5. EXPLORE OUR WEBSITE -->
+        <section class="explore-section">
+
+            <div class="home-container">
+
+                <div class="section-heading">
+
+                    <small>EXPLORE OUR COMMUNITY</small>
+
+                    <h2>Everything About Our Batch</h2>
+
+                    <p>
+                        Explore the different sections of our
+                        digital class community.
+                    </p>
+
+                </div>
+
+                <div class="explore-grid">
+
+                    <a href="about.html" class="explore-card">
+
+                        <div class="explore-icon">👥</div>
+
+                        <h3>About Our Batch</h3>
+
+                        <p>
+                            Discover our batch story, introduction,
+                            class identity and shared experiences.
+                        </p>
+
+                        <span class="explore-arrow">↗</span>
+
+                    </a>
+
+                    <a href="semester.html" class="explore-card">
+
+                        <div class="explore-icon">📚</div>
+
+                        <h3>Semester Journey</h3>
+
+                        <p>
+                            Explore semester-wise photos, videos,
+                            celebrations, trips and memories.
+                        </p>
+
+                        <span class="explore-arrow">↗</span>
+
+                    </a>
+
+                    <a href="about.html#students" class="explore-card">
+
+                        <div class="explore-icon">💻</div>
+
+                        <h3>Our Classmates</h3>
+
+                        <p>
+                            Meet our classmates and discover
+                            their profiles and contact information.
+                        </p>
+
+                        <span class="explore-arrow">↗</span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- 6. CLOSING SECTION -->
+        <section class="closing-section">
+
+            <div class="home-container">
+
+                <div class="closing-box">
+
+                    <h2>Every Face Has A Story.</h2>
+
+                    <p>
+                        Every photograph holds a memory, every
+                        friendship has a story, and every semester
+                        brings another chapter to our journey.
+                        Let's keep these moments alive forever.
+                    </p>
+
+                    <a href="about.html#students">
+                        Meet Our Classmates →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Shared Footer -->
+    <div id="site-footer"></div>
+
+    <script src="layout.js"></script>
+
+</body>
+</html>
